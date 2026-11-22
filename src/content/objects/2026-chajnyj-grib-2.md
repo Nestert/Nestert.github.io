@@ -8,8 +8,8 @@ gallery:
   - /assets/images/objects/img4742.jpg
   - /assets/images/objects/img4391.png
 thumbnail_position:
-  x: 50
-  y: 50
+  x: 21
+  y: 64
   zoom: 100
 order: 0
 series: Чайные грибы
