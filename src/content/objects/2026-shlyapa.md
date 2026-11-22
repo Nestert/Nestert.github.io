@@ -6,7 +6,7 @@ materials: каркас, кожа оленя, шкура овцы
 image: /assets/images/objects/img4745.jpg
 gallery:
   - /assets/images/objects/img4743.jpg
-  - /assets/images/objects/img3709compressed-0.jpg
+  - /assets/images/objects/img4092.png
 order: 1
 thumbnail_position:
   x: 50
