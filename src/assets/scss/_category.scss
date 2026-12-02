@@ -1,15 +1,12 @@
-@use 'variables' as *;
-
 .category-hero {
-  padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(2rem, 5vw, 4rem);
+  padding: clamp(1rem, 3vw, 2.75rem) 0 clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .category-hero__title {
-  max-width: 960px;
   margin: 0;
-  font-size: clamp(2.75rem, 8vw, 6rem);
-  line-height: 0.9;
-  letter-spacing: -0.05em;
+  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
 }
 

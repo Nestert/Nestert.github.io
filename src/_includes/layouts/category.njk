@@ -2,39 +2,48 @@
 layout: layouts/base.njk
 ---
 
+{% set isProjects = categoryKey == "projectIndexItems" %}
+{% set sortedWorks = collections[categoryKey] %}
+{% set imageSizes = "(min-width: 1200px) 365px, (min-width: 960px) 31vw, (min-width: 640px) 46vw, 94vw" %}
+{% if isProjects %}
+  {% set imageSizes = "(min-width: 1200px) 570px, (min-width: 640px) 48vw, 94vw" %}
+{% endif %}
 <div class="container">
-  <section class="category-hero">
+  <header class="category-hero">
     <h1 class="category-hero__title">{{ title }}</h1>
-  </section>
+  </header>
 
-  <section class="section section--category-gallery">
-    <div class="gallery__grid">
-      {% set sortedWorks = collections[categoryKey] %}
+  <div class="section section--category-gallery">
+    <div class="gallery__grid{% if isProjects %} gallery__grid--projects{% endif %}">
       {% for work in sortedWorks %}
-        {% if sortedWorks | startsNewSeries(loop.index0) %}
+        {% if not isProjects and sortedWorks | startsNewSeries(loop.index0) %}
           <div class="gallery__series-break" aria-hidden="true"></div>
         {% endif %}
         {% set cardLoading = "lazy" %}
         {% set cardPriority = "" %}
-        {% if loop.index <= 4 %}
-          {% set cardLoading = "eager" %}
-        {% endif %}
-        {% if loop.first %}
-          {% set cardPriority = "high" %}
-        {% endif %}
-        <article class="project-card">
+        {% if loop.index <= 3 %}{% set cardLoading = "eager" %}{% endif %}
+        {% if loop.first %}{% set cardPriority = "high" %}{% endif %}
+        <article class="project-card{% if isProjects %} project-card--cover{% endif %}">
           <a href="{{ work.url }}" class="project-card__link">
-            {% set previewImage = work.data.thumbnail or work.data.image %}
-            {% cardImage previewImage, work.data.title, "project-card__image", cardLoading, cardPriority, work.data.thumbnail_position %}
-            <div class="project-card__overlay">
-              <h2 class="project-card__title">{{ work.data.title }}</h2>
-              {% if work.data.yearLabel or work.data.year %}
-                <p class="project-card__year">{{ work.data.yearLabel or work.data.year }}</p>
+            <div class="project-card__frame">
+              {% if isProjects %}
+                {% set previewImage = work.data.thumbnail or work.data.image %}
+                {% cardImage previewImage, work.data.title, "project-card__image", cardLoading, cardPriority, work.data.thumbnail_position, imageSizes %}
+              {% else %}
+                {% cardImage work.data.image, "", "project-card__image", cardLoading, cardPriority, null, imageSizes %}
               {% endif %}
             </div>
+            {% if not isProjects %}
+              <div class="project-card__caption">
+                <h2 class="project-card__title">{{ work.data.title }}</h2>
+                {% if work.data.year %}
+                  <span class="project-card__year">{{ work.data.year }}</span>
+                {% endif %}
+              </div>
+            {% endif %}
           </a>
         </article>
       {% endfor %}
     </div>
-  </section>
+  </div>
 </div>

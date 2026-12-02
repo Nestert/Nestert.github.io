@@ -1,57 +1,29 @@
-@use 'variables' as *;
-
-.gallery {
-  padding: $spacing-md 0;
-}
-
 .gallery__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: clamp($spacing-sm, 2vw, $spacing-md);
+  column-gap: clamp(1rem, 2vw, 1.5rem);
+  row-gap: clamp(2rem, 4vw, 3.5rem);
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 960px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.gallery__grid--projects {
+  gap: clamp(1rem, 2vw, 1.5rem);
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .gallery__series-break {
   grid-column: 1 / -1;
-  block-size: clamp(0.75rem, 2vw, 1.5rem);
+  height: 0;
   pointer-events: none;
-}
-
-.section--home-gallery {
-  padding-top: clamp(2rem, 5vw, 4rem);
-}
-
-@media (min-width: 768px) {
-  .gallery__grid--home > .project-card--featured {
-    grid-column: span 2;
-  }
-}
-
-.gallery__grid > :only-child {
-  justify-self: center;
-  width: min(100%, 520px);
-}
-
-.gallery__item {
-  aspect-ratio: 1;
-  overflow: hidden;
-  background-color: $color-border;
-}
-
-.gallery__link {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transition: transform $transition-base;
-
-  &:hover,
-  &:focus {
-    transform: scale(1.05);
-  }
-}
-
-.gallery__image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
